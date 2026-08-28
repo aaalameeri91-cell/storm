@@ -11,6 +11,7 @@ import { DEFAULT_PRESET, PRESETS } from '@/lib/presets'
 import { trainMale5, DEFAULT_MALE5, type ModelReport, type Male5Config } from '@/lib/ml/male5'
 import { fmtCurrency } from '@/lib/format'
 import { DataPanel } from './data-panel'
+import { LiveFeedPanel } from './live-feed-panel'
 import { ConfigPanel } from './config-panel'
 import { StrategyEditor } from './strategy-editor'
 import { MlControls, ModelReportPanel } from './ml-panel'
@@ -226,6 +227,14 @@ export function Dashboard() {
                 setOverrides((o) => ({ ...o, [symbol]: bars }))
               }
               onResetAll={() => setOverrides({})}
+            />
+          </section>
+
+          <section className="rounded-lg border border-border bg-card p-4">
+            <h2 className="mb-3 text-sm text-foreground">Live MT5 Feed</h2>
+            <LiveFeedPanel
+              inputs={inputs}
+              onLoad={(bars, symbol) => setOverrides((o) => ({ ...o, [symbol]: bars }))}
             />
           </section>
 

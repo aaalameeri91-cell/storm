@@ -26,6 +26,22 @@ export interface Trade {
   exitReason: string
 }
 
+// A trade as reported by a live terminal (MT5). Distinct from the backtest
+// Trade shape: it carries the broker ticket and the platform's own P&L so we
+// can reconcile the bot's actual fills against what the backtest expected.
+export interface LiveTrade {
+  ticket: string // broker order/deal ticket, used to dedupe
+  symbol: string
+  side: 'long' | 'short'
+  volume: number // lots
+  openPrice: number
+  closePrice: number | null // null while still open
+  openTime: number // epoch ms
+  closeTime: number | null // epoch ms, null while open
+  profit: number // account-currency P&L as reported by the terminal
+  receivedAt: number // when our endpoint recorded it
+}
+
 export interface EquityPoint {
   time: number
   equity: number // total account value marked-to-market at bar close
